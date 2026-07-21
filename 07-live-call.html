@@ -1,0 +1,43 @@
+<meta charset="UTF-8" />
+<title>Scene 7 — Real-Time Call Agent</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 7000;</script>
+<style>#stage{background:var(--forest)}
+  .callshot-cap { text-align: center; }
+  .callshot-cap .kicker { color: var(--green-bright); }
+  .callshot-cap .line { color: var(--ink-on-forest); }
+</style>
+
+<div id="stage">
+  <div class="story-cap top callshot-cap">
+    <div class="kicker" data-t="200">Picks up the phone, too</div>
+    <div class="line" data-t="500">A real call, answered live. No scripts, no IVR menu.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="callshot-frame" data-t="1800">
+      <img src="images/eureka-voice-call-screen.png" alt="Eureka live voice call screen">
+    </div>
+  </div>
+  <audio id="vo" src="scene7.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

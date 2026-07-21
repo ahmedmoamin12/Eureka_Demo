@@ -1,0 +1,51 @@
+<meta charset="UTF-8" />
+<title>Scene 4 — Comparison &amp; Recommendation (Kuwaiti)</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 14370;</script>
+<style>
+  #stage{background:var(--paper)}
+  .s4-mock { max-width: 820px; }
+  .s4-mock .bub { font-size: 17px; line-height: 1.75; }
+  .s4-mock .bub.rtl { direction: rtl; text-align: right; }
+</style>
+
+<div id="stage">
+  <div class="story-cap top">
+    <div class="kicker" data-t="200">Helping them decide</div>
+    <div class="line" data-t="500">Not a spec dump, a real recommendation, like a good sales associate.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="chat-mock s4-mock">
+      <div class="chat-body">
+        <div class="bubble user" data-t="1600"><div class="who">Customer</div><div class="bub rtl">طيب، وش رايك لو قارنته بسامسونج فولد 7؟</div></div>
+        <div class="bubble assistant" data-t="4200"><div class="who">Fahad</div><div class="bub rtl"><strong>آيفون 17 برو</strong> · كاميرا احترافية ثلاثية، من <strong style="color:var(--amber-deep)">444.900 KD</strong><br><strong>Galaxy Z Fold7</strong> · شاشة قابلة للطي 8.2 بوصة، كاميرا 200 ميجابكسل، <strong style="color:var(--amber-deep)">459.900 KD</strong><br><br>للتصوير الاحترافي، آيفون هو الأفضل. لو تبي شاشة أكبر للأعمال المتعددة، الفولد أنسب لك.</div></div>
+        <div class="product-row" data-t="9800" style="max-width:520px">
+          <div class="pcard"><div class="swatch"><img src="images/iphone-17-pro-orange.jpg" alt="iPhone 17 Pro Max"></div><div class="pname">iPhone 17 Pro</div><div class="pprice">444.900 KD</div></div>
+          <div class="pcard"><div class="swatch"><img src="images/galaxy-z-fold7.jpg" alt="Samsung Galaxy Z Fold7"></div><div class="pname">Galaxy Z Fold7</div><div class="pprice">459.900 KD</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="scene4.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

@@ -1,0 +1,75 @@
+<meta charset="UTF-8" />
+<title>Scene 3 — Any Language, Naturally</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 10270;</script>
+<style>
+  #stage { background: var(--forest); }
+  .vc-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 16px; opacity: 0; font-weight: 700; }
+  .vc-kicker.show { animation: fadeUp .5s ease forwards; }
+  .vc-line { font-family: var(--serif); font-weight: 700; font-size: 30px; color: var(--ink-on-forest); line-height: 1.3; text-wrap: balance; opacity: 0; margin-bottom: 44px; }
+  .vc-line.show { animation: fadeUp .55s ease .08s forwards; }
+
+  .vc-langs { display: flex; gap: 20px; justify-content: center; align-items: stretch; margin-bottom: 40px; }
+  .vc-lang { text-align: center; opacity: 0; transform: translateY(12px); width: 250px; }
+  .vc-lang.show { animation: bubIn .5s ease forwards; }
+  .vc-lang .flag { font-size: 11px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 10px; font-weight: 700; }
+  .vc-lang .q { font-family: var(--serif); font-size: 19px; color: #fff; line-height: 1.5; }
+  .vc-lang .q.rtl { direction: rtl; }
+
+  .vc-sub { font-size: 14px; color: var(--ink-on-forest-soft); margin-top: 6px; font-family: var(--mono); opacity: 0; letter-spacing: .02em; }
+  .vc-sub.show { animation: fadeUp .5s ease forwards; }
+</style>
+
+<div id="stage">
+  <div class="scene-inner">
+    <div style="text-align:center">
+      <div class="vc-kicker" data-t="300">One question, any language</div>
+      <div class="vc-line" data-t="700">Fahad doesn't just speak Kuwaiti. He replies in whatever language the customer uses.</div>
+
+      <div class="vc-langs">
+        <div class="vc-lang" data-t="2000">
+          <div class="flag">Kuwaiti Arabic</div>
+          <div class="q rtl">"شنو أحدث آيفون عندكم؟"</div>
+        </div>
+        <div class="vc-lang" data-t="3400">
+          <div class="flag">English</div>
+          <div class="q">"What's your newest iPhone?"</div>
+        </div>
+        <div class="vc-lang" data-t="4800">
+          <div class="flag">Any other language</div>
+          <div class="q">Detected and answered, automatically.</div>
+        </div>
+      </div>
+
+      <div class="mic-pulse" style="margin:0 auto 26px" data-t="6300">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3z" fill="#1f2d17"/><path d="M19 11a7 7 0 01-14 0M12 18v3" stroke="#1f2d17" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="waveform" style="justify-content:center;margin:0 auto" data-t="6300">
+        <span style="animation-delay:0s"></span><span style="animation-delay:.1s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.15s"></span><span style="animation-delay:.05s"></span><span style="animation-delay:.25s"></span><span style="animation-delay:.35s"></span><span style="animation-delay:.12s"></span>
+      </div>
+      <div class="vc-sub" data-t="7500">Same voice, same accuracy, in every language it speaks.</div>
+    </div>
+  </div>
+  <audio id="vo" src="scene3.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

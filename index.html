@@ -1,0 +1,142 @@
+<meta charset="UTF-8" />
+<title>Eureka — Fahad Story Reel (Full Playback)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; overflow: hidden; height: 100%; }
+  /* frameWrap is the fixed 16:9 design size; scaled via JS to fill the real window
+     edge-to-edge (cover) so no background bar is ever visible while recording. */
+  #frameWrap { position: absolute; top: 50%; left: 50%; width: 1280px; height: 720px; transform-origin: center center; background: #fff; }
+  iframe {
+    position: absolute; inset: 0; width: 1280px; height: 720px; border: 0;
+    opacity: 0; transition: opacity .6s ease;
+  }
+  iframe.on { opacity: 1; }
+  #label {
+    position: fixed; left: 16px; bottom: 14px; z-index: 50;
+    font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 11px; color: #6b7160;
+    background: rgba(255,255,255,.85); padding: 5px 10px; border-radius: 999px;
+  }
+
+  /* Chrome only allows audio-with-sound autoplay inside an iframe after the TOP-LEVEL
+     page has received a real (trusted) user gesture — a JS-simulated click does not
+     count. This overlay supplies that one genuine click, then gets removed; every scene
+     loaded afterward inherits the unlocked audio permission for the rest of the reel. */
+  #startOverlay {
+    position: fixed; inset: 0; z-index: 100;
+    background:
+      radial-gradient(ellipse 900px 560px at 15% -10%, rgba(142,198,65,.14), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 110%, rgba(142,198,65,.08), transparent 55%),
+      #14180d;
+    color: #eef0e4;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 26px;
+    cursor: pointer; font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  #startOverlay .mark { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  #startOverlay .mark b { color: #8ec641; }
+  #startOverlay .btn {
+    width: 84px; height: 84px; border-radius: 50%; background: #8ec641;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; color: #14180d;
+    box-shadow: 0 0 0 0 rgba(142,198,65,.45);
+    animation: pulseRing 2.2s ease-out infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(142,198,65,.45); }
+    70% { box-shadow: 0 0 0 22px rgba(142,198,65,0); }
+    100% { box-shadow: 0 0 0 0 rgba(142,198,65,0); }
+  }
+  #startOverlay .label { font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+  #startOverlay .txt { font-size: 12.5px; letter-spacing: .02em; color: #8a917c; }
+</style>
+
+<div id="startOverlay">
+  <div class="mark"><b>eureka</b> · Fahad</div>
+  <div class="btn">▶</div>
+  <div class="label">Play demo video</div>
+  <div class="txt">With sound, about 2 minutes</div>
+</div>
+<div id="frameWrap"></div>
+<div id="label">Scene 1 / 11</div>
+
+<script>
+  // safetyMs is a fallback only — the real cue to advance is each scene's audio
+  // actually ending (see _runtime.js, which posts {type:'scene-audio-ended'}).
+  // safetyMs = that scene's own duration + a margin, in case a scene has no
+  // audio, or a message gets lost, so the reel never gets stuck on one scene.
+  var reel = [
+    { src: "01-problem.html",                  safetyMs: 19000 },
+    { src: "02-fahad-answers-kuwaiti.html",     safetyMs: 14000 },
+    { src: "03-kuwaiti-voice-centerpiece.html", safetyMs: 11500 },
+    { src: "04-comparison.html",                safetyMs: 15500 },
+    { src: "05-not-a-chatbot.html",             safetyMs: 9800 },
+    { src: "06-memory-and-lead.html",           safetyMs: 13800 },
+    { src: "07-live-call.html",                 safetyMs: 8000 },
+    { src: "08-outcome-stats.html",             safetyMs: 8700 },
+    { src: "09-dashboard.html",                 safetyMs: 9200 },
+    { src: "10-roadmap.html",                   safetyMs: 10000 },
+    { src: "11-close.html",                     safetyMs: 5500 }
+  ];
+
+  var CROSSFADE_MS = 600; // matches the iframe opacity transition duration above
+
+  var wrap = document.getElementById('frameWrap');
+  var label = document.getElementById('label');
+
+  function fit() {
+    var scale = Math.max(window.innerWidth / 1280, window.innerHeight / 720);
+    wrap.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  var safetyTimer = null;
+  var advancedForIndex = -1;
+  var currentFrame = null;
+  var activeIndex = 0;
+
+  function playScene(i) {
+    activeIndex = i;
+    advancedForIndex = -1;
+    label.textContent = 'Scene ' + (i + 1) + ' / ' + reel.length;
+
+    var prevFrame = currentFrame;
+    var f = document.createElement('iframe');
+    // Without this, Chrome blocks autoplay-with-sound inside a dynamically
+    // created iframe even though the same scene autoplays fine on its own —
+    // iframes don't inherit the parent page's autoplay permission by default.
+    f.allow = 'autoplay';
+    f.src = reel[i].src;
+    wrap.appendChild(f);
+    currentFrame = f;
+
+    // Crossfade: new frame fades in; old frame fades out and is removed once
+    // the transition finishes, so both are briefly visible at once.
+    requestAnimationFrame(function () { f.classList.add('on'); });
+    if (prevFrame) {
+      prevFrame.classList.remove('on');
+      setTimeout(function () {
+        if (prevFrame.parentNode) prevFrame.parentNode.removeChild(prevFrame);
+      }, CROSSFADE_MS + 50);
+    }
+
+    clearTimeout(safetyTimer);
+    safetyTimer = setTimeout(function () { advance(i); }, reel[i].safetyMs);
+  }
+
+  function advance(fromIndex) {
+    if (fromIndex !== activeIndex || advancedForIndex === fromIndex) return;
+    advancedForIndex = fromIndex;
+    clearTimeout(safetyTimer);
+    playScene((fromIndex + 1) % reel.length);
+  }
+
+  window.addEventListener('message', function (e) {
+    var data = e.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'scene-audio-ended') advance(activeIndex);
+  });
+
+  document.getElementById('startOverlay').addEventListener('click', function () {
+    this.remove();
+    playScene(0);
+  }, { once: true });
+</script>

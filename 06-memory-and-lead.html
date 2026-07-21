@@ -1,0 +1,50 @@
+<meta charset="UTF-8" />
+<title>Scene 6 — Memory &amp; Lead Capture (Kuwaiti)</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 12670;</script>
+<style>
+  #stage{background:var(--paper)}
+  .s6-mock .bub { font-size: 17px; line-height: 1.75; }
+  .s6-mock .bub.rtl { direction: rtl; text-align: right; }
+</style>
+
+<div id="stage">
+  <div class="story-cap top">
+    <div class="kicker" data-t="200">From conversation to customer</div>
+    <div class="line" data-t="500">Fahad remembers what they want, and knows the moment to ask for a name.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="chat-mock s6-mock">
+      <div class="chat-body">
+        <div class="bubble user" data-t="1600"><div class="who">Customer</div><div class="bub rtl">خلني آخذ الآيفون 17 برو، لون Cosmic Orange</div></div>
+        <div class="bubble assistant" data-t="3400"><div class="who">Fahad</div><div class="bub rtl">اختيار موفق، بحفظلك المعلومة.</div></div>
+        <div class="bubble user" data-t="5400"><div class="who">Customer</div><div class="bub rtl">متوفر عندكم الحين؟</div></div>
+        <div class="bubble assistant lead-highlight" data-t="7400"><div class="who">Fahad</div><div class="bub rtl">إي، متوفر لون Cosmic Orange بسعة 1TB بسعر 444.900 KD. <strong style="color:var(--amber-deep)">تسمحلي باسمك عشان أحجزلك وحدة؟</strong></div>
+          <div class="lead-tag" data-t="8500">✓ Lead captured automatically</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="scene6.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

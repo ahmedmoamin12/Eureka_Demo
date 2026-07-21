@@ -1,0 +1,59 @@
+<meta charset="UTF-8" />
+<title>Scene 8 — The Outcome</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 7630;</script>
+<style>
+  #stage { background: var(--paper); }
+  .oc-wrap { display: flex; gap: 0; align-items: stretch; justify-content: center; }
+  .oc-card { width: 320px; text-align: center; padding: 44px 30px; border-radius: 20px; opacity: 0; transform: translateY(16px); }
+  .oc-card.show { animation: bubIn .55s ease forwards; }
+  .oc-card.forest { background: var(--forest); }
+  .oc-card.amber { background: var(--amber-tint); margin-left: 20px; }
+  .oc-card .num { font-family: var(--serif); font-size: 72px; font-weight: 700; line-height: 1; }
+  .oc-card.forest .num { color: var(--green-bright); }
+  .oc-card.amber .num { color: var(--amber-deep); }
+  .oc-card .lbl { font-size: 14.5px; margin-top: 16px; line-height: 1.55; }
+  .oc-card.forest .lbl { color: var(--ink-on-forest-soft); }
+  .oc-card.amber .lbl { color: #7a4a10; }
+</style>
+
+<div id="stage">
+  <div class="story-cap top">
+    <div class="kicker" data-t="200">The outcome</div>
+    <div class="line" data-t="500">One conversation. A helped customer, and a captured sale.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="oc-wrap">
+      <div class="oc-card forest" data-t="2400">
+        <div class="num">24/7</div>
+        <div class="lbl">The customer gets an answer the moment they need it, no waiting until morning.</div>
+      </div>
+      <div class="oc-card amber" data-t="4600">
+        <div class="num">100%</div>
+        <div class="lbl">of buying intent gets recognized and captured, no interested customer falls through.</div>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="scene8.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

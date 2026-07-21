@@ -1,0 +1,42 @@
+<meta charset="UTF-8" />
+<title>Scene 10 — What's Next</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 8830;</script>
+<style>#stage{background:#fff}</style>
+
+<div id="stage">
+  <div class="story-cap top">
+    <div class="kicker" data-t="200">Where this goes next</div>
+    <div class="line" data-t="500">The same foundation, selling even more for Eureka.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="rm-wrap">
+      <div class="rm-card" data-t="2000"><div class="rnum">01</div><h3>WhatsApp &amp; Instagram DMs</h3><p>Same Fahad, in the channels customers already use.</p></div>
+      <div class="rm-card" data-t="3200"><div class="rnum">02</div><h3>Proactive upsell</h3><p>Suggests the case, plan, accessory, naturally.</p></div>
+      <div class="rm-card" data-t="4400"><div class="rnum">03</div><h3>Manager analytics</h3><p>Real demand data, not guesswork.</p></div>
+      <div class="rm-card" data-t="5600"><div class="rnum">04</div><h3>CRM sync</h3><p>Leads flow straight into your sales tools.</p></div>
+    </div>
+  </div>
+  <audio id="vo" src="scene10.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

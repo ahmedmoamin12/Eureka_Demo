@@ -1,0 +1,46 @@
+<meta charset="UTF-8" />
+<title>Scene 11 — Close</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 4500;</script>
+<style>
+  #stage { background: var(--forest); }
+  .close-wrap .mark { color: var(--ink-on-forest); }
+  .close-wrap .mark b { color: var(--green-bright); }
+  .close-wrap .tagline { color: var(--ink-on-forest-soft); }
+  .close-wrap .links span { background: rgba(142,198,65,.14); color: var(--green-bright); }
+</style>
+
+<div id="stage">
+  <div class="scene-inner">
+    <div class="close-wrap">
+      <div class="mark" data-t="200"><b>eureka</b> · Fahad</div>
+      <div class="tagline" data-t="900">Helping customers. Helping Eureka sell more.</div>
+      <div class="links" data-t="1700">
+        <span>eureka-chat.takhaial.com</span>
+        <span>/static/leads.html</span>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="scene11.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

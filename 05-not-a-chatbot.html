@@ -1,0 +1,58 @@
+<meta charset="UTF-8" />
+<title>Scene 5 — Not a Chatbot</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 8750;</script>
+<style>#stage{background:#fff}</style>
+
+<div id="stage">
+  <div class="story-cap top">
+    <div class="kicker" data-t="200">That follow-up just worked</div>
+    <div class="line" data-t="500">Not a chatbot. A sales consultant.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="vs-wrap">
+      <div class="vs-col no" data-t="2000">
+        <div class="vs-head"><span class="mk">✗</span> Standard chatbots</div>
+        <ul>
+          <li>Answer from a fixed FAQ script</li>
+          <li>Forget context between messages</li>
+          <li>Generic answers, no product depth</li>
+          <li>Reply in one or two languages</li>
+          <li>Require a contact form to follow up</li>
+        </ul>
+      </div>
+      <div class="vs-col yes" data-t="3400">
+        <div class="vs-head"><span class="mk">✓</span> Fahad</div>
+        <ul>
+          <li><b>Retrieves</b> the real catalog for every question</li>
+          <li><b>Full session memory,</b> follow-ups just work</li>
+          <li><b>Specific depth,</b> model, storage, color, price</li>
+          <li><b>Any language,</b> auto-detected, natively fluent</li>
+          <li><b>Captures leads silently,</b> no forms, no friction</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="scene5.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

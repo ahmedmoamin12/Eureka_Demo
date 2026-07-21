@@ -1,0 +1,77 @@
+<meta charset="UTF-8" />
+<title>Scene 1 — The Problem</title>
+<link rel="stylesheet" href="_base.css" />
+<script>window.AUDIO_HOLD_MS = 17650;</script>
+<style>
+  #stage { background: var(--forest); }
+  .p1-center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .p1-logo { height: 46px; opacity: 0; margin-bottom: 38px; }
+  .p1-logo.show { animation: fadeUp .5s ease forwards; }
+  .p1-clock {
+    font-family: var(--mono); font-size: 14px; color: var(--green-bright); letter-spacing: .04em;
+    margin-bottom: 26px; opacity: 0; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .p1-clock.show { animation: fadeUp .5s ease forwards; }
+  .p1-clock .reddot { width: 7px; height: 7px; border-radius: 50%; background: #e2664c; box-shadow: 0 0 8px rgba(226,102,76,.7); }
+  .p1-line {
+    font-family: var(--serif); font-weight: 700; font-size: 42px; color: var(--ink-on-forest);
+    line-height: 1.28; text-wrap: balance; max-width: 720px; margin: 0; opacity: 0; letter-spacing: -.01em;
+  }
+  .p1-line.show { animation: fadeUp .55s ease forwards; }
+  .p1-sub {
+    font-size: 16px; color: var(--ink-on-forest-soft); line-height: 1.6; margin: 20px 0 0; max-width: 440px; opacity: 0;
+  }
+  .p1-sub.show { animation: fadeUp .5s ease forwards; }
+
+  .p1-poweredby {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin-top: 50px; opacity: 0;
+  }
+  .p1-poweredby.show { animation: fadeUp .5s ease forwards; }
+  .p1-poweredby span {
+    font-family: var(--mono); font-size: 18px; letter-spacing: .05em; color: var(--ink-on-forest-soft);
+  }
+  .p1-poweredby img { height: 44px; opacity: .95; }
+  .p1-poweredby b { color: var(--ink-on-forest); font-weight: 700; font-size: 22px; font-family: var(--serif); }
+</style>
+
+<div id="stage">
+  <div class="scene-inner">
+    <div class="p1-center">
+      <img class="p1-logo" data-t="400" src="images/eurekalogo_en.png" alt="Eureka">
+      <div class="p1-clock" data-t="2300"><span class="reddot"></span>11:47 PM · store closed</div>
+      <div class="p1-line" data-t="3800">It's late. A customer has a question, and nowhere to ask it.</div>
+      <div class="p1-sub" data-t="9600">Every hour without an answer is a customer who might buy somewhere else.</div>
+      <div class="p1-poweredby" data-t="15400">
+        <span>Powered by</span>
+        <img src="images/takhaial_logo.png" alt="Takhaial">
+        <span><b>Takhaial</b></span>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="first_scene.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  // Natural 1x playback. Starts the instant the browser has enough buffered
+  // to play through without stalling — more reliable than firing .play()
+  // blind before any data has loaded.
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>

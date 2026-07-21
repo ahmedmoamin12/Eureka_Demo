@@ -1,0 +1,64 @@
+<meta charset="UTF-8" />
+<title>Scene 2 — Fahad Answers the Flagship Question (Kuwaiti)</title>
+<link rel="stylesheet" href="_base.css" />
+<script>
+  window.S1_REPLY_AT = 5600;
+  window.AUDIO_HOLD_MS = 12700;
+</script>
+<style>
+  #stage{background:var(--paper)}
+  .s2-mock { max-width: 940px; }
+  .s2-mock .bub { font-size: 17px; line-height: 1.75; }
+  .s2-mock .bub.rtl { direction: rtl; text-align: right; }
+  .s2-mock .bub .detail-line { display: block; margin-top: 6px; color: var(--ink-soft); font-size: 15px; }
+  .s2-mock .bub .detail-line strong { color: var(--ink); font-weight: 600; }
+  .s2-mock .product-row { gap: 14px; }
+  .s2-mock .pcard { padding: 12px 10px 14px; }
+  .s2-mock .pcard .swatch { max-height: 74px; }
+  .s2-mock .pcard .spec { font-size: 10px; color: var(--ink-soft); line-height: 1.4; margin-top: 4px; direction: rtl; }
+</style>
+
+<div id="stage">
+  <div class="story-cap top">
+    <div class="kicker" data-t="100">Meet Fahad</div>
+    <div class="line" data-t="300">Eureka's AI answers instantly, grounded in the real catalog.</div>
+  </div>
+  <div class="scene-inner">
+    <div class="chat-mock s2-mock">
+      <div class="chat-body">
+        <div class="bubble user" data-t="1400"><div class="who">Customer</div><div class="bub rtl">أبي أفخم جوال عندكم، وش تنصحني فيه؟</div></div>
+        <div class="bubble assistant" data-t="3200" id="s1typing"><div class="who">Fahad</div><div class="bub"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>
+        <div class="bubble assistant" data-t="5600" id="s1reply" style="display:none"><div class="who">Fahad</div><div class="bub rtl">أفخم جوال عندنا الحين هو <strong>آيفون 17 برو</strong>، معالج A19 Pro، شاشة 6.9 بوصة ProMotion، وكاميرا احترافية ثلاثية مصممة للتصوير الاحترافي.
+          <span class="detail-line">متوفر عندنا بلون <strong>Cosmic Orange (1TB)</strong>، أو <strong>Deep Blue (256GB)</strong>، أو لو تبي نفس التجربة بسعر أقل عندنا <strong>آيفون 17 العادي باللون الأبيض (256GB)</strong>.</span>
+          <span class="detail-line">لون Cosmic Orange هو الأكثر طلب هالشهر، تبيني أحجزلك وحدة؟</span></div></div>
+        <div class="product-row" data-t="9000">
+          <div class="pcard"><div class="swatch"><img src="images/iphone-17-pro-orange.jpg" alt="iPhone 17 Pro, Cosmic Orange"></div><div class="pname">iPhone 17 Pro 1TB</div><div class="pprice">444.900 KD</div><div class="spec">Cosmic Orange · A19 Pro · كاميرا احترافية</div></div>
+          <div class="pcard"><div class="swatch"><img src="images/iphone-17-pro-blue.jpg" alt="iPhone 17 Pro, Blue"></div><div class="pname">iPhone 17 Pro 256GB</div><div class="pprice">399.900 KD</div><div class="spec">Deep Blue · A19 Pro · كاميرا احترافية</div></div>
+          <div class="pcard"><div class="swatch"><img src="images/iphone-17-white.jpg" alt="iPhone 17, White"></div><div class="pname">iPhone 17 256GB</div><div class="pprice">299.900 KD</div><div class="spec">White · A19 · كاميرا مزدوجة</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <audio id="vo" src="SCENE2.mp3" preload="auto"></audio>
+</div>
+
+<script src="_fit.js"></script>
+<script src="_runtime.js"></script>
+<script>
+  (function () {
+    var audio = document.getElementById('vo');
+    function start() {
+      audio.play().catch(function () {
+        var gesture = function () {
+          audio.play();
+          document.removeEventListener('click', gesture);
+          document.removeEventListener('keydown', gesture);
+        };
+        document.addEventListener('click', gesture, { once: true });
+        document.addEventListener('keydown', gesture, { once: true });
+      });
+    }
+    if (audio.readyState >= 3) start();
+    else audio.addEventListener('canplay', start, { once: true });
+  })();
+</script>
